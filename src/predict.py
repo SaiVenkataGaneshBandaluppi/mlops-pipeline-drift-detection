@@ -39,9 +39,9 @@ class PredictionEngine:
                 f"Encoder artefact not found at {self.encoder_path}. Run train.py first."
             )
         with open(self.model_path, "rb") as fh:
-            self._model = pickle.load(fh)  # nosec B301 — internal model artefact, path not user-supplied
+            self._model = pickle.load(fh)  # nosec B301 — internal artefact, path not user-supplied
         with open(self.encoder_path, "rb") as fh:
-            self._encoders = pickle.load(fh)  # nosec B301 — internal encoder artefact, path not user-supplied
+            self._encoders = pickle.load(fh)  # nosec B301 — internal artefact only
         logger.info("Model and encoders loaded from %s", self.model_path)
 
     def _encode_features(self, raw: dict[str, Any]) -> np.ndarray:
