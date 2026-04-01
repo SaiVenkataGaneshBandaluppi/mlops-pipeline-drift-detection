@@ -58,7 +58,7 @@ DriftWatch trains an XGBoost classifier on the UCI Adult Income dataset, serves 
 
 ```bash
 # 1. Clone
-git clone https://github.com/your-username/mlops-pipeline-drift-detection.git
+git clone https://github.com/SaiVenkataGaneshBandaluppi/mlops-pipeline-drift-detection.git
 cd mlops-pipeline-drift-detection
 
 # 2. Create and activate virtual environment
