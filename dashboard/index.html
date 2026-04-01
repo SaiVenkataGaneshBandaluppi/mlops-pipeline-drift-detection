@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>MLOps Pipeline Monitor</title>
+  <link rel="stylesheet" href="/dashboard/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="/dashboard/static/logo.svg" alt="MLOps Pipeline logo" class="logo" />
+        <span class="site-title">MLOps Pipeline Monitor</span>
+      </div>
+      <div class="header-meta">
+        <span id="last-refresh" class="last-refresh">Refreshing…</span>
+        <span id="drift-badge" class="badge badge--ok">OK</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drift alert banner -->
+  <div id="drift-alert" class="alert alert--hidden" role="alert">
+    <strong>Drift Detected</strong> — incoming data distribution has shifted from the training baseline.
+    Review the feature scores below.
+  </div>
+
+  <main class="main">
+    <!-- KPI cards -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <div class="kpi-label">Total Predictions</div>
+        <div id="kpi-total" class="kpi-value">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Model Accuracy</div>
+        <div id="kpi-accuracy" class="kpi-value">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">AUC-ROC</div>
+        <div id="kpi-auc" class="kpi-value">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">F1 Score</div>
+        <div id="kpi-f1" class="kpi-value">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Drift Score</div>
+        <div id="kpi-drift-score" class="kpi-value">—</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Drift Status</div>
+        <div id="kpi-drift-status" class="kpi-value">—</div>
+      </div>
+    </section>
+
+    <div class="charts-row">
+      <!-- Drift history chart -->
+      <div class="card chart-card">
+        <h2 class="card-title">Drift Score History</h2>
+        <canvas id="drift-history-chart"></canvas>
+      </div>
+
+      <!-- Feature drift scores chart -->
+      <div class="card chart-card">
+        <h2 class="card-title">Feature Drift Scores</h2>
+        <canvas id="feature-drift-chart"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent predictions table -->
+    <div class="card table-card">
+      <h2 class="card-title">Recent Predictions</h2>
+      <div class="table-wrap">
+        <table id="predictions-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Timestamp</th>
+              <th>Prediction</th>
+              <th>Probability</th>
+            </tr>
+          </thead>
+          <tbody id="predictions-tbody">
+            <tr><td colspan="4" class="empty-row">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>MLOps Pipeline · Data drift detection powered by Evidently AI</span>
+  </footer>
+
+  <script src="/dashboard/static/app.js"></script>
+</body>
+</html>
