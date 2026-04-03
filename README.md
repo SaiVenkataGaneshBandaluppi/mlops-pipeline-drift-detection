@@ -34,8 +34,8 @@ DriftWatch trains an XGBoost classifier on the UCI Adult Income dataset, serves 
 
 | Layer | Technology |
 |-------|------------|
-| Model | XGBoost 2.0, scikit-learn 1.4 |
-| API | FastAPI 0.111, Uvicorn |
+| Model | XGBoost 2.0, scikit-learn 1.5.2 |
+| API | FastAPI 0.135.2, Uvicorn |
 | Drift detection | Evidently AI 0.4 |
 | Scheduling | APScheduler 3.10 |
 | Database | SQLite (via stdlib) |
