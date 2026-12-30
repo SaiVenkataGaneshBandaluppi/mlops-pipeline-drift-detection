@@ -6,7 +6,6 @@
 
 > End-to-end MLOps pipeline with real-time data drift detection, model serving API, and live monitoring dashboard.
 
-![Demo GIF here]
 
 ---
 
